@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 580px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #D5C6F5;
+            font-family: Arial, sans-serif;
+             transform: translateY(-10px);
+        }
+
+        .login-container {
+            width: 450px;
+            background: white;
+            padding: 25px 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-container h1 {
+            font-size: 28px;
+            color: #663A82;
+            margin-bottom: 10px;
+        }
+
+        .login-container p {
+            color: #888;
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #512B81;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            border-color: #8065d8;
+            box-shadow: 0 0 5px rgba(128, 101, 216, 0.2);
+        }
+
+        form button {
+            width: 100%;
+            padding: 13px;
+            background: #8065d8;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background: #6248b5;
+            transform: translateY(-2px);
+        }
+
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .remember input {
+            width: auto;
+            margin: 0;
+            accent-color: #583B75;
+        }
+
+        .form-options a {
+            color: #583B75;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+
+        .password-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            padding-right: 12px;
+            background: white;
+        }
+
+        .password-box input {
+            border: none;
+            margin: 0;
+            box-shadow: none;
+        }
+
+        .password-box input:focus {
+            box-shadow: none;
+        }
+
+        .password-box button {
+            width: auto;
+            padding: 5px;
+            background: transparent;
+            color: #583B75;
+            font-size: 13px;
+        }
+
+        .password-box button:hover {
+            background: transparent;
+            transform: none;
+            color: #43265F;
+        }
+
+        #message {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 6px;
+            text-align: center;
+            min-height: 18px;
+        }
+
+        @media (max-width: 786px) {
+
+            .login-container {
+                width: calc(100% - 30px);
+                 padding: 20px 35px;
+            }
+
+            .login-container h1 {
+                font-size: 24px;
+            }
+
+            .login-container p {
+                font-size: 14px;
+            }
+
+            form input {
+                font-size: 13px;
+            }
+
+            .form-options {
+                gap: 10px;
+            }
+
+            .remember,
+            .form-options a {
+                font-size: 12px;
+            }
+
+            form button {
+                padding: 12px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Welcome Back!</h1>
+        <p>Please login to your account</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <label>Password</label>
+
+            <div class="password-box">
+
+                <input type="password" id="password" placeholder="Enter your password">
+
+                <button type="button" id="togglePassword">
+                    Show
+                </button>
+
+            </div>
+
+
+            <div class="form-options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+
+            <button type="submit">Login</button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+
+        // STEP 1: Select password input and button
+
+        const password = document.getElementById("password");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+
+        // STEP 2: Show / Hide Password
+
+        togglePassword.addEventListener("click", function () {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                togglePassword.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+
+                togglePassword.textContent = "Show";
+
+            }
+
+        });
+
+
+        // STEP 3: Select Login Form and Message
+
+        const loginForm = document.getElementById("loginForm");
+
+        const message = document.getElementById("message");
+
+
+        // STEP 4: Form Validation
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+
+            const passwordValue = password.value;
+
+
+            if (email === "" || passwordValue === "") {
+
+                message.textContent = "Please fill in all fields.";
+
+                message.style.color = "red";
+
+            }
+
+            else if (passwordValue.length < 6) {
+
+                message.textContent = "Password must be at least 6 characters.";
+
+                message.style.color = "red";
+
+            }
+
+            else {
+
+                message.textContent = "Login successful!";
+
+                message.style.color = "green";
+
+            }
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>
